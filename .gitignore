@@ -1,0 +1,43 @@
+# ============================================================
+# ElementShooter — 展示仓库专用 .gitignore
+# 目标：只上传核心代码 Source / *.uproject / Plugins 源码 / Config
+# 策略：白名单（先忽略根目录全部，再逐个放行需要展示的部分）
+# ============================================================
+
+# 1) 忽略根目录下所有内容（含所有生成物、缓存、IDE 文件）
+/*
+
+# 2) 放行需要展示的核心资产
+!/.gitignore
+!/*.uproject
+!/README.md
+!/Source/
+!/Config/
+!/Plugins/
+
+# 3) 排除所有层级的构建产物与本地缓存
+**/Binaries/
+**/Intermediate/
+**/Saved/
+**/DerivedDataCache/
+**/.vs/
+**/.idea/
+**/*.sln
+**/*.slnx
+**/*.sln.DotSettings.user
+**/.vsconfig
+
+# 4) Config：排除编辑器本地布局与用户级设置
+/Config/Layouts/
+/Config/DefaultEditorPerProjectUserSettings.ini
+
+# 5) Plugins：只保留源码与插件描述，排除非代码资源
+/Plugins/**/Content/
+/Plugins/**/Docs/
+/Plugins/**/Images/
+/Plugins/**/DFX/
+/Plugins/**/Tests/
+/Plugins/**/Tools/
+/Plugins/**/.github/
+/Plugins/**/.skill/
+/Plugins/**/Resources/
