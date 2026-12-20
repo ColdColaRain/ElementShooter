@@ -10,7 +10,6 @@
 # 2) 放行需要展示的核心资产
 !/.gitignore
 !/*.uproject
-!/README.md
 !/Source/
 !/Config/
 !/Plugins/
