@@ -576,13 +576,13 @@ void UCombatComponent::TraceUnderCrosshairs(FHitResult& TraceHitResult)
 			// 命中实现了交互准星接口的角色（目前只有 ALumine）：
 			// 敌人 -> 红色，队友 -> 绿色；任一方无队伍时回退白色避免误判。
 			ALumine* HitCharacter = Cast<ALumine>(HitActor);
-			ALuminePlayerState* HitPS = IsValid(HitCharacter) ? HitCharacter->GetPlayerState<ALuminePlayerState>() : nullptr;
-			ALuminePlayerState* MyPS = IsValid(Character) ? Character->GetPlayerState<ALuminePlayerState>() : nullptr;
+			ALuminePlayerState* HitPlayerState = IsValid(HitCharacter) ? HitCharacter->GetPlayerState<ALuminePlayerState>() : nullptr;
+			ALuminePlayerState* MyPlayerState = IsValid(Character) ? Character->GetPlayerState<ALuminePlayerState>() : nullptr;
 
-			if (IsValid(HitPS) && IsValid(MyPS)
-				&& HitPS->Team != ETeam::ET_NoTeam && MyPS->Team != ETeam::ET_NoTeam)
+			if (IsValid(HitPlayerState) && IsValid(MyPlayerState)
+				&& HitPlayerState->Team != ETeam::ET_NoTeam && MyPlayerState->Team != ETeam::ET_NoTeam)
 			{
-				HUDPackage.RGB = (HitPS->Team == MyPS->Team)
+				HUDPackage.RGB = (HitPlayerState->Team == MyPlayerState->Team)
 					? FVector(0.f, 1.f, 0.f)   // 队友：绿色
 					: FVector(1.f, 0.f, 0.f);  // 敌人：红色
 			}

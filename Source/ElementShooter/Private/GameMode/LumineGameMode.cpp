@@ -479,11 +479,7 @@ void ALumineGameMode::BroadcastMatchAnnouncement(const FString& Text)
 
 void ALumineGameMode::RecordRoundResult(ETeam WinningTeam)
 {
-	// 防止出现重复结算的问题。
-	if (bRoundResultRecorded) return;
-
 	if (WinningTeam != ETeam::ET_RedTeam && WinningTeam != ETeam::ET_BlueTeam) return;
-	bRoundResultRecorded = true;
 
 	const ETeam LosingTeam = (WinningTeam == ETeam::ET_RedTeam) ? ETeam::ET_BlueTeam : ETeam::ET_RedTeam;
 	// 只要赢了一局游戏，就要清理连胜的计数。
@@ -505,6 +501,7 @@ void ALumineGameMode::CheckIsContinuousLosing(ETeam LosingTeam)
 	// Streak直接利用引用，修改对应选择的变量。
 	int32& Streak = (LosingTeam == ETeam::ET_RedTeam) ? RedLosingStreak : BlueLosingStreak;
 	Streak++;
+	UE_LOG(LogTemp, Warning, TEXT("Streak : %d"), Streak);
 	if (Streak < LosingStreakThreshold) return;
 	
 	Streak = 0;

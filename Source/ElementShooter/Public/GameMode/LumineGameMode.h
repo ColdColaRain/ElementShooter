@@ -115,7 +115,6 @@ public:
 	// 变量计数。
 	int32 RedLosingStreak = 0;
 	int32 BlueLosingStreak = 0;
-	bool bRoundResultRecorded = false;
 	
 	float LevelStartingTime = 0.f;
 
