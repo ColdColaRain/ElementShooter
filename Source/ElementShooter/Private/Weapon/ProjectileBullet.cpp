@@ -18,6 +18,13 @@ void AProjectileBullet::OnHit(UPrimitiveComponent* HitComp, AActor* OtherActor, 
 	// GetOwner LINK : Projectile -> EquippedWeapon -> Character(Lumine)
 	
 	ACharacter* OwnerCharacter = Cast<ACharacter>(GetOwner());
+	
+	// 判断击中的是不是自己：如果是自己的话直接跳出。
+	if (IsValid(OwnerCharacter) && OwnerCharacter == OtherActor)
+	{
+			return;
+	}
+	
 	if (!IsPredictedProjectile() && IsValid(OwnerCharacter))
 	{
 		AController* OwnerController = OwnerCharacter->Controller;
