@@ -7,6 +7,7 @@
 #include "EnhancedInputSubsystems.h"
 #include "OnlineSubsystemUtils.h"
 #include "Camera/CameraComponent.h"
+#include "Chaos/AABBTree.h"
 #include "Component/CombatComponent.h"
 #include "GameInstance/LumineGameInstance.h"
 #include "Component/EconomyManagementComponent.h"

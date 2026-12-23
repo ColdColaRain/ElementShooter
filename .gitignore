@@ -9,10 +9,12 @@
 
 # 2) 放行需要展示的核心资产
 !/.gitignore
+!/.gitattributes
 !/*.uproject
 !/Source/
 !/Config/
 !/Plugins/
+!/Doc/
 
 # 3) 排除所有层级的构建产物与本地缓存
 **/Binaries/
